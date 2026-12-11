@@ -24,7 +24,6 @@ a:hover { color:#7d2f1c; }
 /* Paper sizes. --cw/--ch are one panel (a quarter by a half of the sheet,
    in mm); --k scales the 270px-wide web panel up or down to fit it. */
 .size-a4     { --sw:297mm;   --sh:210mm;   --cw:74.25; --ch:105;    --k:1.03944; }
-.size-letter { --sw:279.4mm; --sh:215.9mm; --cw:69.85; --ch:107.95; --k:0.97785; }
 
 .sheet { width:var(--sw); height:var(--sh); display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:1fr 1fr; background:#fff; position:relative; overflow:hidden; }
 .cell { position:relative; overflow:hidden; }
@@ -68,15 +67,14 @@ h1 .p { color:#a8412a; }
 </head>
 <body>
 <div class="screen screen-only">
-  <div class="eyebrow">vol 01a · print edition · one sheet, eight panels</div>
+  <div class="eyebrow">vol 01a · print edition · one a4 sheet, eight panels</div>
   <h1><span class="p">(</span> <em>a friend moving</em> <span class="p">)</span></h1>
   <div class="meta mono">( print it ) · ( fold it ) · ( keep it in a pocket )</div>
 
   <div class="controls mono">
     <button type="button" onclick="window.print()">( print the sheet )</button>
-    <div class="seg">paper:&nbsp; <span data-size="a4" class="on">a4</span> / <span data-size="letter">us letter</span></div>
     <label><input type="checkbox" id="guides" checked> show the cut line</label>
-    <div>or download the pdf:&nbsp; <a href="vol01a-a4.pdf" download>a4</a> / <a href="vol01a-letter.pdf" download>us letter</a></div>
+    <a href="vol01a-a4.pdf" download>( or download the pdf )</a>
   </div>
 </div>
 
@@ -189,7 +187,7 @@ h1 .p { color:#a8412a; }
 
 <div class="screen screen-only" style="padding-top:0;">
   <ol class="steps">
-    <li>print one sheet, landscape, at 100% (actual size, not "fit to page"), with headers and footers turned off. thick-ish paper folds nicest.</li>
+    <li>print one A4 sheet, landscape, at 100% (actual size, not "fit to page"), with headers and footers turned off. thick-ish paper folds nicest.</li>
     <li>fold it in half short edge to short edge, then in half again the same way. open it, and fold it in half long edge to long edge. the creases now make eight panels.</li>
     <li>keep it folded the long way, pictures on the outside. cut along the dashed line on the fold, through the middle two panels only.</li>
     <li>open it, then fold it the long way again. push the two ends towards each other so the cut opens into a diamond, and keep pushing until it falls flat into a little book.</li>
@@ -206,7 +204,6 @@ h1 .p { color:#a8412a; }
 (function () {
   var root = document.documentElement;
   var preview = document.querySelector('.preview');
-  var sizes = { a4: 'A4 landscape', letter: 'letter landscape' };
   function fit() {
     if (window.matchMedia('print').matches) return;
     var sheet = document.querySelector('.sheet');
@@ -217,21 +214,9 @@ h1 .p { color:#a8412a; }
     preview.parentNode.style.height = (sheet.offsetHeight * k + 30) + 'px';
     preview.style.marginLeft = '7vw';
   }
-  function setSize(s) {
-    root.classList.remove('size-a4', 'size-letter');
-    root.classList.add('size-' + s);
-    document.getElementById('page-size').textContent = '@page { size: ' + sizes[s] + '; margin: 0; }';
-    document.querySelectorAll('[data-size]').forEach(function (el) { el.classList.toggle('on', el.dataset.size === s); });
-    fit();
-  }
-  document.querySelectorAll('[data-size]').forEach(function (el) {
-    el.addEventListener('click', function () { setSize(el.dataset.size); });
-  });
   document.getElementById('guides').addEventListener('change', function (e) {
     root.classList.toggle('guides', e.target.checked);
   });
-  // Pick a default from the reader's locale: letter for US/Canada, a4 elsewhere.
-  if (/-(US|CA)$/i.test(navigator.language || '')) setSize('letter');
   window.addEventListener('resize', fit);
   window.addEventListener('beforeprint', function () { preview.style.transform = 'none'; preview.style.marginLeft = '0'; preview.parentNode.style.height = 'auto'; });
   window.addEventListener('afterprint', fit);
