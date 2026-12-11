@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" class="size-a4 guides">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>( vol 01a — a friend moving ) · print edition · vivix records</title>
+<!--
+  Printable vol 01a: the eight panels imposed on one landscape sheet for the
+  classic one-sheet mini zine (fold, cut one slit, fold into a booklet).
+  Top row prints upside down on purpose: 5 4 3 2 over 6 7 8 1.
+  Panel markup mirrors the vol 01a spreads in index.html; edit both together.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,200;1,6..72,300;1,6..72,400&amp;family=IBM+Plex+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style id="page-size">@page { size: A4 landscape; margin: 0; }</style>
+<style>
+html, body { margin:0; padding:0; }
+body { background:#eee7d8; color:#1c1a14; font-family:'Newsreader',Georgia,serif; font-weight:300; -webkit-font-smoothing:antialiased; }
+a { color:#a8412a; text-decoration:none; }
+a:hover { color:#7d2f1c; }
+* { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+/* Paper sizes. --cw/--ch are one panel (a quarter by a half of the sheet,
+   in mm); --k scales the 270px-wide web panel up or down to fit it. */
+.size-a4     { --sw:297mm;   --sh:210mm;   --cw:74.25; --ch:105;    --k:1.03944; }
+.size-letter { --sw:279.4mm; --sh:215.9mm; --cw:69.85; --ch:107.95; --k:0.97785; }
+
+.sheet { width:var(--sw); height:var(--sh); display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:1fr 1fr; background:#fff; position:relative; overflow:hidden; }
+.cell { position:relative; overflow:hidden; }
+.cell.top { transform:rotate(180deg); }
+.art { position:absolute; left:0; top:0; width:270px; height:calc(270px * var(--ch) / var(--cw)); transform:scale(var(--k)); transform-origin:0 0; font-weight:300; }
+
+/* The one cut: along the middle fold, across the two centre panels. */
+.slit { display:none; position:absolute; left:25%; width:50%; top:50%; border-top:0.25mm dashed rgba(138,135,118,0.85); }
+.guides .slit { display:block; }
+
+/* on screen: a preview plus the folding notes */
+.screen { padding:12vh 7vw 0; }
+.eyebrow, .mono { font-family:'IBM Plex Mono',monospace; }
+.eyebrow { font-size:11px; letter-spacing:0.32em; text-transform:uppercase; color:#8a8776; }
+h1 { margin:20px 0 0; font-weight:200; font-size:clamp(34px,5.4vw,66px); line-height:1.0; }
+h1 .p { color:#a8412a; }
+.meta { margin-top:16px; font-size:12px; color:#6d6a58; }
+.controls { margin-top:5vh; display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center; font-size:12px; color:#1c1a14; }
+.controls button { font:inherit; color:#f0ead9; background:#1c1a14; border:0; padding:10px 18px; cursor:pointer; letter-spacing:0.06em; }
+.controls button:hover { background:#a8412a; }
+.controls label { cursor:pointer; }
+.controls .seg span { cursor:pointer; color:#a19d89; }
+.controls .seg span.on { color:#1c1a14; }
+.preview-wrap { margin-top:5vh; }
+.preview { transform-origin:0 0; box-shadow:0 24px 60px rgba(34,31,25,0.16); }
+.cap { margin-top:10px; font-size:9px; letter-spacing:0.24em; text-transform:uppercase; color:#8a8776; }
+.steps { margin:7vh 0 0; padding:0; list-style:none; max-width:640px; counter-reset:s; }
+.steps li { counter-increment:s; display:flex; gap:16px; padding:12px 0; border-top:1px solid rgba(34,31,25,0.14); font-size:16px; line-height:1.55; }
+.steps li:last-child { border-bottom:1px solid rgba(34,31,25,0.14); }
+.steps li::before { content:counter(s, decimal-leading-zero); font-family:'IBM Plex Mono',monospace; font-size:11px; color:#b0ac97; padding-top:4px; width:20px; flex-shrink:0; }
+.note { margin-top:4vh; max-width:640px; font-size:12px; line-height:1.7; color:#6d6a58; }
+.foot { margin-top:8vh; display:flex; justify-content:space-between; font-size:12px; }
+
+@media print {
+  body { background:#fff; }
+  .screen-only { display:none !important; }
+  .preview-wrap { margin:0; }
+  .preview { transform:none !important; box-shadow:none; }
+}
+</style>
+</head>
+<body>
+<div class="screen screen-only">
+  <div class="eyebrow">vol 01a · print edition · one sheet, eight panels</div>
+  <h1><span class="p">(</span> <em>a friend moving</em> <span class="p">)</span></h1>
+  <div class="meta mono">( print it ) · ( fold it ) · ( keep it in a pocket )</div>
+
+  <div class="controls mono">
+    <button type="button" onclick="window.print()">( print the sheet )</button>
+    <div class="seg">paper:&nbsp; <span data-size="a4" class="on">a4</span> / <span data-size="letter">us letter</span></div>
+    <label><input type="checkbox" id="guides" checked> show the cut line</label>
+  </div>
+</div>
+
+<div class="preview-wrap">
+  <div class="preview">
+    <div class="sheet">
+    <!-- page 5 — contact-sheet / mosaic -->
+    <div class="cell top" data-page="5">
+      <div class="art" style="box-sizing:border-box; background:#e2dac8; display:flex; overflow:hidden;">
+            <div style="width:38px; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+              <div style="writing-mode:vertical-rl; transform:rotate(180deg); font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.24em; text-transform:uppercase; color:#8a8776; white-space:nowrap;">the year we both moved out</div>
+            </div>
+            <div style="flex:1; min-width:0; padding:14px 14px 14px 8px; box-sizing:border-box; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3,minmax(0,1fr)); gap:6px; min-height:0;">
+              <div style="position:relative; overflow:hidden; min-height:0;">
+                <img src="../uploads/259f0bf4-f748-46b3-9cbc-5f7589dab838.jpeg" alt="four friends at an outdoor table" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(0.65) brightness(1.02);">
+              </div>
+              <div style="position:relative; overflow:hidden; min-height:0;">
+                <img src="../uploads/49bf9c80-529a-46b2-ada9-ccaf5840a896.jpeg" alt="a wine glass raised in a toast" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(0.65) brightness(1.02);">
+              </div>
+              <div style="position:relative; overflow:hidden; min-height:0;">
+                <img src="../uploads/6faaa3c7-57c7-4610-b96a-a1860df51bba.jpeg" alt="two friends eating street food outside a shop" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(0.65) brightness(1.02);">
+              </div>
+              <div style="position:relative; overflow:hidden; min-height:0;">
+                <img src="../uploads/8874b128-fa95-4d71-8fba-92c93754f976.jpeg" alt="visitors inside a fibrous gallery installation" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(0.65) brightness(1.02);">
+              </div>
+              <div style="position:relative; overflow:hidden; min-height:0;">
+                <img src="../uploads/c73888e3-ce34-4e55-831f-fd5a1447d191.jpeg" alt="a gallery of glowing ceramic vessels" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(0.65) brightness(1.02);">
+              </div>
+              <div style="position:relative; overflow:hidden; min-height:0; background:#9c7440; display:flex; align-items:flex-end; justify-content:flex-start; padding:8px; box-sizing:border-box;">
+                <div style="font-weight:200; font-style:italic; font-size:10px; line-height:1.45; color:#f0ead9; text-align:left;">belmore/sefton<br>rockdale<br>mascot</div>
+              </div>
+            </div>
+          </div>
+    </div>
+    <!-- page 4 — full-bleed photo, quote directly on image -->
+    <div class="cell top" data-page="4">
+      <div class="art" style="box-sizing:border-box; background:#171310; position:relative; overflow:hidden;">
+            <img src="../uploads/3820b36c-1ddc-47e5-9148-71e697c4d99a.jpeg" alt="four friends under one blanket on a beach at sunset" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(0.82);">
+            <div style="position:absolute; left:0; right:0; bottom:0; height:60%; background:linear-gradient(to top, rgba(23,19,16,0.75), transparent); pointer-events:none;"></div>
+            <div style="position:absolute; left:20px; right:20px; bottom:54px; font-weight:200; font-style:italic; font-size:19px; line-height:1.32; color:#f0ead9;">four of us, one blanket, last of the light.</div>
+            <div style="position:absolute; left:20px; bottom:26px; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.18em; color:#f0ead9;">(one last road trip)</div>
+          </div>
+    </div>
+    <!-- page 3 — vellum quote over darkened ink-mountain photo -->
+    <div class="cell top" data-page="3">
+      <div class="art" style="box-sizing:border-box; background:#171310; position:relative; overflow:hidden;">
+            <img src="../uploads/60d2b201-eb1a-41af-a3db-5e9e32e02e9f.jpeg" alt="a tall ink-wash mountain painting on a gallery wall" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(0.55) brightness(0.4);">
+            <div style="position:absolute; inset:0; background:rgba(23,19,16,0.42);"></div>
+            <div style="position:absolute; left:20px; right:20px; top:50%; transform:translateY(-50%) rotate(-1.6deg); background:rgba(226,218,200,0.86); box-shadow:0 16px 34px rgba(0,0,0,0.4); padding:22px 20px; box-sizing:border-box;">
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:8px; letter-spacing:0.24em; text-transform:uppercase; color:#8a8776;">panel iii</div>
+              <div style="margin-top:14px; font-weight:200; font-style:italic; font-size:17px; line-height:1.5; color:#1c1a14;">a smaller leaving. making the most of our time together…</div>
+              <div style="margin-top:14px; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.14em; color:#8a8776;">(june, on the phone)</div>
+            </div>
+          </div>
+    </div>
+    <!-- page 2 — full-bleed photo, empty stool -->
+    <div class="cell top" data-page="2">
+      <div class="art" style="box-sizing:border-box; background:#171310; position:relative; overflow:hidden;">
+            <img src="../uploads/37302976-ea11-4cfc-9986-ecbbb02b7df1.jpeg" alt="an empty stool by a glass wall, cool light" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(0.78);">
+            <div style="position:absolute; left:0; right:0; bottom:0; height:46%; background:linear-gradient(to top, rgba(23,19,16,0.75), transparent); pointer-events:none;"></div>
+            <div style="position:absolute; left:24px; bottom:26px; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.22em; color:#f0ead9;">(empty chair but full tables)</div>
+          </div>
+    </div>
+    <!-- page 6 — full-bleed photo, restaurant booth -->
+    <div class="cell bottom" data-page="6">
+      <div class="art" style="box-sizing:border-box; background:#171310; position:relative; overflow:hidden;">
+            <img src="../uploads/90b8a737-93ca-4a79-bba8-1da85169d1ca.jpeg" alt="three friends in a warm-lit restaurant booth" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(0.8);">
+            <div style="position:absolute; left:0; right:0; bottom:0; height:52%; background:linear-gradient(to top, rgba(23,19,16,0.75), transparent); pointer-events:none;"></div>
+            <div style="position:absolute; left:20px; right:20px; bottom:50px; font-weight:200; font-style:italic; font-size:19px; line-height:1.32; color:#f0ead9;">chrivianna tuesdays</div>
+            <div style="position:absolute; left:20px; bottom:26px; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.18em; color:#f0ead9;">(dinner, us mogging)</div>
+          </div>
+    </div>
+    <!-- page 7 — full-bleed dark photo, quote near top -->
+    <div class="cell bottom" data-page="7">
+      <div class="art" style="box-sizing:border-box; background:#0d0b08; position:relative; overflow:hidden;">
+            <img src="../uploads/235dae16-bace-4f1e-8796-1d03b3b9f6c8.jpeg" alt="a candle on a cake in a near-black room" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(0.75) brightness(0.92);">
+            <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,11,8,0.55), rgba(13,11,8,0.05) 40%, rgba(13,11,8,0.15) 70%, rgba(13,11,8,0.6));"></div>
+            <div style="position:absolute; left:22px; right:22px; top:28px;">
+              <div style="font-weight:200; font-style:italic; font-size:19px; line-height:1.34; color:#f0ead9;">candle, no big lights, everyone singing.</div>
+              <div style="margin-top:14px; width:30px; height:1px; background:#9c7440;"></div>
+            </div>
+            <div style="position:absolute; right:20px; bottom:26px; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.18em; color:#f0ead9; text-align:right; line-height:1.7;">(last<br>birthday here)</div>
+          </div>
+    </div>
+    <!-- page 8 — solid ochre block -->
+    <div class="cell bottom" data-page="8">
+      <div class="art" style="box-sizing:border-box; padding:30px 26px; background:#9c7440; color:#f0ead9; display:flex; flex-direction:column;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.28em; text-transform:uppercase; color:#f0ead9;">end</div>
+            <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+              <div style="font-weight:200; font-style:italic; font-size:31px; line-height:1.28; color:#f0ead9;">to our new<br>chapters</div>
+              <div style="margin-top:16px; font-family:'IBM Plex Mono',monospace; font-size:10px; line-height:1.6; letter-spacing:0.02em; color:#f0ead9; opacity:0.9;">(toasting to our year of tuesdays,<br>wine, art, and celebrations)</div>
+              <div style="margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.16em; color:#f0ead9; opacity:0.7;">vivixrecords — vol 01a</div>
+            </div>
+          </div>
+    </div>
+    <!-- page 1 — title -->
+    <div class="cell bottom" data-page="1">
+      <div class="art" style="box-sizing:border-box; padding:30px 26px; background:#e2dac8; display:flex; flex-direction:column;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.28em; text-transform:uppercase; color:#8a8776;">vol 01a</div>
+            <div style="margin-top:auto; font-weight:200; font-style:italic; font-size:40px; line-height:1.08; color:#1c1a14;">a friend<br>moving</div>
+            <div style="margin-top:22px; width:44px; height:1px; background:#9c7440;"></div>
+            <div style="margin-top:16px; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.2em; color:#8a8776;">(an aside to vol 01)</div>
+          </div>
+    </div>
+      <div class="slit"></div>
+    </div>
+  </div>
+  <div class="cap mono screen-only" style="padding:0 7vw;">the top row prints upside down. that's the fold doing its job.</div>
+</div>
+
+<div class="screen screen-only" style="padding-top:0;">
+  <ol class="steps">
+    <li>print one sheet, landscape, at 100% (actual size, not "fit to page"), with headers and footers turned off. thick-ish paper folds nicest.</li>
+    <li>fold it in half short edge to short edge, then in half again the same way. open it, and fold it in half long edge to long edge. the creases now make eight panels.</li>
+    <li>keep it folded the long way, pictures on the outside. cut along the dashed line on the fold, through the middle two panels only.</li>
+    <li>open it, then fold it the long way again. push the two ends towards each other so the cut opens into a diamond, and keep pushing until it falls flat into a little book.</li>
+    <li>fold it closed with "a friend moving" on the front. the ochre "to our new chapters" panel lands on the back.</li>
+  </ol>
+  <p class="note mono">most home printers leave a thin white edge around the sheet. that's fine: fold by the paper, not the ink.</p>
+  <div class="foot mono">
+    <a href="../vol01a" style="color:#1c1a14;">← ( back to vol 01a )</a>
+    <span style="letter-spacing:0.24em; color:#b0ac97;">01a</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var preview = document.querySelector('.preview');
+  var sizes = { a4: 'A4 landscape', letter: 'letter landscape' };
+  function fit() {
+    if (window.matchMedia('print').matches) return;
+    var sheet = document.querySelector('.sheet');
+    var avail = document.documentElement.clientWidth * 0.86;
+    var k = Math.min(1, avail / sheet.offsetWidth);
+    preview.style.transform = 'scale(' + k + ')';
+    preview.style.width = sheet.offsetWidth + 'px';
+    preview.parentNode.style.height = (sheet.offsetHeight * k + 30) + 'px';
+    preview.style.marginLeft = '7vw';
+  }
+  function setSize(s) {
+    root.classList.remove('size-a4', 'size-letter');
+    root.classList.add('size-' + s);
+    document.getElementById('page-size').textContent = '@page { size: ' + sizes[s] + '; margin: 0; }';
+    document.querySelectorAll('[data-size]').forEach(function (el) { el.classList.toggle('on', el.dataset.size === s); });
+    fit();
+  }
+  document.querySelectorAll('[data-size]').forEach(function (el) {
+    el.addEventListener('click', function () { setSize(el.dataset.size); });
+  });
+  document.getElementById('guides').addEventListener('change', function (e) {
+    root.classList.toggle('guides', e.target.checked);
+  });
+  // Pick a default from the reader's locale: letter for US/Canada, a4 elsewhere.
+  if (/-(US|CA)$/i.test(navigator.language || '')) setSize('letter');
+  window.addEventListener('resize', fit);
+  window.addEventListener('beforeprint', function () { preview.style.transform = 'none'; preview.style.marginLeft = '0'; preview.parentNode.style.height = 'auto'; });
+  window.addEventListener('afterprint', fit);
+  fit();
+})();
+</script>
+</body>
+</html>
