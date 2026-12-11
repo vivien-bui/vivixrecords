@@ -54,6 +54,12 @@ em.hl { font-style:italic; color:#c98a4a; }
 .vol02-wrap .pg { box-shadow:0 22px 46px -14px rgba(76,48,36,0.38), 0 3px 8px rgba(76,48,36,0.16); border:1px solid rgba(76,48,36,0.14); }
 /* Vol 02's twinkling sparkle — a small clipped diamond, staggered and
    looping, scattered across every leaf via the sk* prop arrays. */
+/* Vol 03 (spring 2026) scaffold: sage-ink folios, a cast shadow like
+   vol 02's, and dashed placeholder plates that mark where photos go. */
+.vol03-wrap .folio.verso, .vol03-wrap .folio.recto { color:#5a6448; }
+.vol03-wrap .pg { box-shadow:0 22px 46px -14px rgba(47,53,39,0.3), 0 3px 8px rgba(47,53,39,0.12); border:1px solid rgba(47,53,39,0.12); }
+.v3-plate { box-sizing:border-box; background:#dfe3d2; border:1px dashed rgba(90,100,72,0.45); display:flex; align-items:center; justify-content:center; }
+.v3-plate span { font-family:'IBM Plex Mono',monospace; font-size:clamp(7px,1.05vh,9px); letter-spacing:0.2em; text-transform:uppercase; color:#7a8a5c; }
 .sk { position:absolute; pointer-events:none; clip-path:polygon(50% 0%,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0% 50%,43% 43%); animation:sk-tw 3.6s ease-in-out infinite; }
 @keyframes sk-tw { 0%,100% { opacity:0.14; transform:scale(0.65) rotate(0deg); } 50% { opacity:0.92; transform:scale(1.15) rotate(18deg); } }
 @media (prefers-reduced-motion: reduce) { .sk { animation:none; opacity:0.5; } }
@@ -257,7 +263,7 @@ em.hl { font-style:italic; color:#c98a4a; }
 
       <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4vw; flex-wrap:wrap; row-gap:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;">
         <div style="letter-spacing:0.32em; color:#8a8776;">a living record — updated when there is something to say</div>
-        <div class="shelf-count" style="letter-spacing:0.24em; color:#b0ac97;">three on the shelf · more when there is more</div>
+        <div class="shelf-count" style="letter-spacing:0.24em; color:#b0ac97;">four on the shelf · more when there is more</div>
       </div>
 
       <h1 style="margin:22px 0 0; font-weight:200; font-size:clamp(44px,7vw,96px); line-height:0.92; letter-spacing:-0.025em; color:#1c1a14;">
@@ -302,6 +308,18 @@ em.hl { font-style:italic; color:#c98a4a; }
             <div class="so-eyebrow">now pulled</div>
             <div class="so-title">we were girls together</div>
             <div class="so-dek">sandy's hens weekend — the bui clan, all of us</div>
+            <div class="so-cta">( open the volume → )</div>
+          </div>
+        </div>
+
+        <div class="spine" onClick="{{ goVol03 }}" onKeyDown="{{ openVol03 }}" tabindex="0" role="link" aria-label="vol 03 — spring 2026, in progress" style="--basis:104px; --cap:200px; --open:min(470px,62vw);">
+          <div class="spine-img" style="background:#c9d0b8;"></div>
+          <div class="spine-veil"></div>
+          <div class="spine-label"><span>vol 03 · spring 2026</span></div>
+          <div class="spine-open">
+            <div class="so-eyebrow">in progress</div>
+            <div class="so-title">title tbd</div>
+            <div class="so-dek">spring 2026 — still being put together</div>
             <div class="so-cta">( open the volume → )</div>
           </div>
         </div>
@@ -986,6 +1004,70 @@ em.hl { font-style:italic; color:#c98a4a; }
     </div>
   </sc-if>
 
+  <!-- Vol 03 — spring 2026. Scaffold only: every "tbd" line and empty
+       photo plate is a placeholder waiting on Vivien's own words and
+       photos. Same leaf system as vol 01/02 (.pg leaves in .snap-sec
+       rows); palette is a provisional pale sage, easy to swap. -->
+  <sc-if value="{{ isVol03 }}" hint-placeholder-val="{{ false }}">
+    <div class="snap-wrap vol03-wrap" style="color:#3d4433; font-weight:300;">
+
+      <div class="snap-sec" style="background:#e6e8dc;">
+        <div class="pg" style="width:min(64vh,660px); background:#f6f5ee;">
+          <div class="v3-plate" style="position:absolute; inset:0;"><span>( cover photo )</span></div>
+          <div style="position:absolute; left:8%; top:7%; font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,1.16vh,10px); letter-spacing:0.34em; text-transform:uppercase; color:#5a6448;">vol 03 · spring 2026</div>
+          <div style="position:absolute; left:8%; right:8%; bottom:12%;">
+            <h1 style="margin:0; font-weight:200; font-size:clamp(31px,7.21vh,62px); line-height:0.95; letter-spacing:-0.03em; color:#2f3527;">
+              <span style="color:#8a9a6c;">(</span> <span style="font-style:italic;">title tbd</span> <span style="color:#8a9a6c;">)</span>
+            </h1>
+            <div style="margin-top:20px; font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,1.16vh,10px); letter-spacing:0.26em; text-transform:uppercase; color:#5a6448;">one-line dek — tbd</div>
+          </div>
+          <div class="folio recto">( 01 )</div>
+        </div>
+      </div>
+
+      <div class="snap-sec" style="background:#e6e8dc;">
+        <div class="spread-row">
+          <div class="pg" style="width:min(64vh,660px); background:#f6f5ee; padding:9.24vh 10.38% 10.39vh; display:flex; flex-direction:column;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,1.16vh,10px); letter-spacing:0.32em; text-transform:uppercase; color:#7a8a5c;">i — section tbd</div>
+            <h2 style="margin:18px 0 0; font-weight:200; font-style:italic; font-size:clamp(23px,4.88vh,42px); line-height:1.02; letter-spacing:-0.02em; color:#2f3527;">heading tbd</h2>
+            <div style="margin-top:14px; font-size:clamp(12px,1.86vh,16px); line-height:1.7; color:#4a5240; max-width:30ch; text-wrap:pretty;">( your words go here )</div>
+            <div class="folio verso">( 02 )</div>
+          </div>
+          <div class="pg" style="width:min(64vh,660px); background:#eef0e6; padding:9.24vh 9.23% 10.39vh;">
+            <div class="v3-plate" style="position:relative; height:62%;"><span>( photo )</span></div>
+            <div style="margin-top:14px; font-family:'IBM Plex Mono',monospace; font-size:clamp(7px,1.05vh,9px); letter-spacing:0.2em; text-transform:uppercase; color:#7a8a5c;">caption tbd</div>
+            <div class="folio recto">( 03 )</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="snap-sec" style="background:#e6e8dc;">
+        <div class="spread-row">
+          <div class="pg" style="width:min(64vh,660px); background:#eef0e6; padding:9.24vh 9.23% 10.39vh;">
+            <div class="v3-plate" style="position:relative; height:46%; width:78%;"><span>( photo )</span></div>
+            <div class="v3-plate" style="position:relative; height:30%; width:54%; margin:4% 0 0 auto;"><span>( photo )</span></div>
+            <div class="folio verso">( 04 )</div>
+          </div>
+          <div class="pg" style="width:min(64vh,660px); background:#f6f5ee; padding:9.24vh 10.38% 10.39vh; display:flex; flex-direction:column; justify-content:flex-end;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,1.16vh,10px); letter-spacing:0.32em; text-transform:uppercase; color:#7a8a5c;">ii — section tbd</div>
+            <div style="margin-top:14px; font-size:clamp(12px,1.86vh,16px); line-height:1.7; color:#4a5240; max-width:30ch; text-wrap:pretty;">( your words go here )</div>
+            <div class="folio recto">( 05 )</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="snap-sec" style="background:#e6e8dc;">
+        <div class="pg" style="width:min(64vh,660px); background:#f6f5ee; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+          <div style="font-size:clamp(14px,2.2vh,19px); font-style:italic; line-height:1.7; color:#4a5240;">( closing line tbd )</div>
+          <div style="margin-top:22px; font-family:'IBM Plex Mono',monospace; font-size:clamp(7px,1.05vh,9px); letter-spacing:0.2em; text-transform:uppercase; color:#7a8a5c;">vivixrecords · vol 03 · end</div>
+          <div onClick="{{ goArchive }}" style="margin-top:28px; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,1.3vh,11px); color:#3d4433;">← ( back to the archive )</div>
+          <div class="folio recto">( 06 )</div>
+        </div>
+      </div>
+
+    </div>
+  </sc-if>
+
   <sc-if value="{{ isVol011 }}" hint-placeholder-val="{{ false }}">
     <div style="position:relative; z-index:1; min-height:100vh; box-sizing:border-box; padding:18vh 0 10vh;">
       <div style="padding:0 7vw;">
@@ -1127,8 +1209,8 @@ em.hl { font-style:italic; color:#c98a4a; }
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;grain&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.35,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.02,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;atmosphere&quot;},&quot;doodles&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;atmosphere&quot;},&quot;bilingual&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;content&quot;},&quot;sparkles&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;atmosphere&quot;}}">
 const ROUTE_BASE = '/vivixrecords';
-const PATH_BY_PAGE = { archive: '/', vol01: '/vol01', vol011: '/vol01a', vol02: '/vol02', about: '/about' };
-const PAGE_BY_PATH = { '/vol01': 'vol01', '/vol01a': 'vol011', '/vol02': 'vol02', '/about': 'about' };
+const PATH_BY_PAGE = { archive: '/', vol01: '/vol01', vol011: '/vol01a', vol02: '/vol02', vol03: '/vol03', about: '/about' };
+const PAGE_BY_PATH = { '/vol01': 'vol01', '/vol01a': 'vol011', '/vol02': 'vol02', '/vol03': 'vol03', '/about': 'about' };
 // Roster order for vol 02's page 02, by age; Sandy carries the "the bride" note.
 const VOL02_NAMES = ['kim', 'laura', 'vivien', 'sandy', 'annabel', 'lisa', 'mandy', 'nitika'];
 const VOL02_NOTES = ['', '', '', 'the bride', '', '', '', ''];
@@ -1232,6 +1314,7 @@ class Component extends DCLogic {
       vol01: '( vol 01 — one more time )',
       vol011: '( vol 01a — a friend moving )',
       vol02: '( vol 02 — we were girls together )',
+      vol03: '( vol 03 — spring 2026 )',
       about: '( about )'
     };
     const labelsShort = {
@@ -1239,6 +1322,7 @@ class Component extends DCLogic {
       vol01: '( vol 01 )',
       vol011: '( vol 01a )',
       vol02: '( vol 02 )',
+      vol03: '( vol 03 )',
       about: '( about )'
     };
     const sparkOn = this.props.sparkles ?? true;
@@ -1247,6 +1331,7 @@ class Component extends DCLogic {
       isVol01: p === 'vol01',
       isVol011: p === 'vol011',
       isVol02: p === 'vol02',
+      isVol03: p === 'vol03',
       isAbout: p === 'about',
       here: labels[p],
       hereShort: labelsShort[p],
@@ -1305,10 +1390,12 @@ class Component extends DCLogic {
       goVol01: () => this.go('vol01'),
       goVol011: () => this.go('vol011'),
       goVol02: () => this.go('vol02'),
+      goVol03: () => this.go('vol03'),
       goAbout: () => this.go('about'),
       openVol01: this.openOnKey('vol01'),
       openVol011: this.openOnKey('vol011'),
-      openVol02: this.openOnKey('vol02')
+      openVol02: this.openOnKey('vol02'),
+      openVol03: this.openOnKey('vol03')
     };
   }
   // Vol 02's twinkling-sparkle scatter: same 12-point layout reseeded per
