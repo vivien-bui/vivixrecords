@@ -10,6 +10,7 @@ A personal digital zine and archive, served with GitHub Pages straight from this
 | `/vol01` | vol 01, "one more time" |
 | `/vol01a` | vol 01a, "a friend moving" |
 | `/vol02` | vol 02, "we were girls together" |
+| `/vol03` | vol 03, "a jacaranda spring" |
 
 ## Structure
 
