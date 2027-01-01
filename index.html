@@ -20,13 +20,21 @@
   // Vol 03's pages keep the design canvas's pixel geometry and are scaled
   // as a whole: --v3s is the scale. On desktop a page is as tall as the
   // other volumes' leaves (min(84vh, 860px)) and a spread never runs wider
-  // than the window; on phones a single page fills the width.
+  // than the window; on phones a single page fills the width. A phone held
+  // sideways gets the whole spread, as tall as the screen allows; the 176px
+  // keeps the side margins clear for the nav.
   (function () {
+    var root = document.documentElement;
+    var sideways = window.matchMedia('(orientation:landscape) and (max-height:500px)');
     function fit() {
-      var w = document.documentElement.clientWidth, h = window.innerHeight;
+      if (sideways.matches) {
+        root.style.setProperty('--v3s', Math.min((root.clientHeight - 16) / 800, (root.clientWidth - 176) / 1200).toFixed(4));
+        return;
+      }
+      var w = root.clientWidth, h = window.innerHeight;
       var s = w < 900 ? Math.min(w / 600, (h * 0.88) / 800)
                       : Math.min(Math.min(h * 0.84, 860) / 800, (w * 0.94) / 1200);
-      document.documentElement.style.setProperty('--v3s', s.toFixed(4));
+      root.style.setProperty('--v3s', s.toFixed(4));
     }
     fit();
     window.addEventListener('resize', fit);
@@ -90,11 +98,22 @@ em.hl { font-style:italic; color:#c98a4a; }
 .v3-stage a:hover { color:#2c3327; }
 /* Phones: one page fills the width; a spread scrolls sideways a page
    at a time, the way the other volumes' spreads do. */
-@media (max-width:899px) {
+@media (max-width:899px) and (orientation:portrait), (max-width:899px) and (min-height:501px) {
   .v3-spread { width:calc(600px * var(--v3s,0.6)); overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
   .v3-spread::-webkit-scrollbar { display:none; }
   .v3-spread .v3-track { width:calc(1200px * var(--v3s,0.6)); }
   .v3-snap { scroll-snap-align:start; }
+}
+/* Phones held sideways: both pages side by side. The nav leaves its bar
+   for the empty side margins so the spread can use the full height. */
+@media (orientation:landscape) and (max-height:500px) {
+  .vol03-wrap { height:100dvh; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  .v3-sec { min-height:100dvh; padding:0; }
+  .hdr:has(~ .vol03-wrap) { padding:10px !important; background:none !important; border:0 !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; pointer-events:none; align-items:flex-start !important; font-size:9px !important; letter-spacing:0 !important; }
+  .hdr:has(~ .vol03-wrap) .hdr-nav { flex-direction:column; align-items:flex-start !important; gap:0 !important; }
+  .hdr:has(~ .vol03-wrap) .hdr-nav > div, .hdr:has(~ .vol03-wrap) .hdr-here { pointer-events:auto; padding:9px 4px; }
+  .hdr:has(~ .vol03-wrap) .hdr-full { display:none; }
+  .hdr:has(~ .vol03-wrap) .hdr-short { display:inline; }
 }
 .sk { position:absolute; pointer-events:none; clip-path:polygon(50% 0%,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0% 50%,43% 43%); animation:sk-tw 3.6s ease-in-out infinite; }
 @keyframes sk-tw { 0%,100% { opacity:0.14; transform:scale(0.65) rotate(0deg); } 50% { opacity:0.92; transform:scale(1.15) rotate(18deg); } }
@@ -286,12 +305,12 @@ em.hl { font-style:italic; color:#c98a4a; }
 
   <div style="position:fixed; inset:0; z-index:130; pointer-events:none; mix-blend-mode:overlay; opacity: {{ grainOpacity }}; background-image:url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'&gt;&lt;filter id='n'&gt;&lt;feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/&gt;&lt;feColorMatrix type='saturate' values='0'/&gt;&lt;/filter&gt;&lt;rect width='180' height='180' filter='url(%23n)' opacity='0.5'/&gt;&lt;/svg&gt;&quot;);"></div>
 
-  <div style="position:fixed; top:0; left:0; right:0; z-index:120; display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:15px 5vw; background:rgba(238,231,216,0.88); backdrop-filter:blur(10px); border-bottom:1px solid rgba(34,31,25,0.08); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em;">
-    <div style="display:flex; gap:26px; align-items:baseline;">
+  <div class="hdr" style="position:fixed; top:0; left:0; right:0; z-index:120; display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:15px 5vw; background:rgba(238,231,216,0.88); backdrop-filter:blur(10px); border-bottom:1px solid rgba(34,31,25,0.08); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em;">
+    <div class="hdr-nav" style="display:flex; gap:26px; align-items:baseline;">
       <div onClick="{{ goArchive }}" style="cursor:pointer; color:#221f19;">( archive )</div>
       <div onClick="{{ goAbout }}" style="cursor:pointer; color:#7a7768;">( about )</div>
     </div>
-    <div style="color:#a8412a; text-align:right;"><span class="hdr-full">{{ here }}</span><span class="hdr-short">{{ hereShort }}</span></div>
+    <div class="hdr-here" style="color:#a8412a; text-align:right;"><span class="hdr-full">{{ here }}</span><span class="hdr-short">{{ hereShort }}</span></div>
   </div>
 
   <sc-if value="{{ isArchive }}" hint-placeholder-val="{{ true }}">
@@ -1045,7 +1064,8 @@ em.hl { font-style:italic; color:#c98a4a; }
        canvas geometry (1200x800 spreads, 600x800 single pages) inside
        .v3-stage, scaled to the viewport by --v3s (set in <head>). The
        canvas's back/next preview links are left out. On phones each spread
-       becomes a sideways two-page swipe. To update a page, re-copy it from
+       becomes a sideways two-page swipe in portrait, and shows whole in
+       landscape. To update a page, re-copy it from
        the canvas rather than hand-editing the markup. -->
   <sc-if value="{{ isVol03 }}" hint-placeholder-val="{{ false }}">
     <div class="snap-wrap vol03-wrap">
