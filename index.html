@@ -22,13 +22,22 @@
   // other volumes' leaves (min(84vh, 860px)) and a spread never runs wider
   // than the window; on phones a single page fills the width. A phone held
   // sideways gets the whole spread, as tall as the screen allows; the 176px
-  // keeps the side margins clear for the nav.
+  // keeps the side margins clear for the nav. Its height is read off an
+  // invisible 100svh box (the screen minus the browser's own bars), and the
+  // box is observed, so the fit never relies on `resize` arriving after the
+  // new size is in when the phone is turned.
   (function () {
     var root = document.documentElement;
     var sideways = window.matchMedia('(orientation:landscape) and (max-height:500px)');
+    var screenBox = document.createElement('div');
+    screenBox.setAttribute('aria-hidden', 'true');
+    screenBox.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100vh;height:100svh;visibility:hidden;pointer-events:none;z-index:-1';
+    root.appendChild(screenBox);
     function fit() {
       if (sideways.matches) {
-        root.style.setProperty('--v3s', Math.min((root.clientHeight - 16) / 800, (root.clientWidth - 176) / 1200).toFixed(4));
+        var box = screenBox.getBoundingClientRect();
+        var tall = Math.min(box.height, root.clientHeight), wide = Math.min(box.width, root.clientWidth);
+        root.style.setProperty('--v3s', Math.min((tall - 28) / 800, (wide - 176) / 1200).toFixed(4));
         return;
       }
       var w = root.clientWidth, h = window.innerHeight;
@@ -38,6 +47,7 @@
     }
     fit();
     window.addEventListener('resize', fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(screenBox);
   })();
 </script>
 </head>
